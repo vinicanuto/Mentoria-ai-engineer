@@ -1,0 +1,22 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  semana:
+    name: ${{ matrix.semana }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        semana: [semana-01, semana-02, semana-03, semana-04, semana-05, semana-06]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Rodar testes da ${{ matrix.semana }}
+        run: pytest ${{ matrix.semana }} -v
